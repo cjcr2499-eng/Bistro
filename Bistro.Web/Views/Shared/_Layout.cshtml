@@ -1,3 +1,129 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>@ViewData["Title"] | Bistro</title><link rel="stylesheet" href="~/css/bistro.css" asp-append-version="true"/><link rel="stylesheet" href="~/css/admin.css" asp-append-version="true"/><link rel="stylesheet" href="~/css/menu.css" asp-append-version="true"/><link rel="stylesheet" href="~/css/mesas.css" asp-append-version="true"/><link rel="stylesheet" href="~/css/reservas.css" asp-append-version="true"/><link rel="stylesheet" href="~/css/pedidos.css" asp-append-version="true"/><link rel="stylesheet" href="~/css/cocina.css" asp-append-version="true"/><link rel="stylesheet" href="~/css/pagos.css" asp-append-version="true"/><link rel="stylesheet" href="~/css/reportes.css" asp-append-version="true"/></head>
-<body class="app-body"><aside class="sidebar"><a class="brand" asp-controller="Home" asp-action="Index">BISTRO</a><p class="eyebrow">GESTIÓN INTERNA</p><nav><a asp-controller="Home" asp-action="Index">Inicio</a>@if (User.IsInRole("Administrador")){<a asp-controller="Home" asp-action="Administracion">Administración</a><a asp-controller="Usuarios" asp-action="Index">Usuarios</a><a asp-controller="Roles" asp-action="Index">Roles</a><a asp-controller="Categorias" asp-action="Index">Categorías</a><a asp-controller="Productos" asp-action="Index">Menú</a>}@if (User.IsInRole("Administrador") || User.IsInRole("Mesero")){<a asp-controller="Mesas" asp-action="Index">Mesas</a><a asp-controller="Clientes" asp-action="Index">Clientes</a><a asp-controller="Reservas" asp-action="Index">Reservaciones</a><a asp-controller="Pedidos" asp-action="Index">Pedidos</a>}@if (User.IsInRole("Administrador") || User.IsInRole("Cocina")){<a asp-controller="Cocina" asp-action="Index">Cocina</a>}@if (User.IsInRole("Administrador") || User.IsInRole("Cajero")){<a asp-controller="Pagos" asp-action="Index">Caja</a><a asp-controller="Reportes" asp-action="Index">Reportes</a>}</nav>@if (User.Identity?.IsAuthenticated == true){<form asp-controller="Account" asp-action="Logout" method="post" asp-antiforgery="true"><button class="secondary" type="submit">Cerrar sesión</button></form>}</aside><main class="workspace"><header class="topbar">@(User.Identity?.Name)</header>@RenderBody()</main>@await RenderSectionAsync("Scripts", required: false)</body></html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <title>@ViewData["Title"] | Bistro</title>
+        <link rel="stylesheet" href="~/css/bistro.css" asp-append-version="true"/>
+        <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true"/>
+        <link rel="stylesheet" href="~/css/menu.css" asp-append-version="true"/>
+        <link rel="stylesheet" href="~/css/mesas.css" asp-append-version="true"/>
+        <link rel="stylesheet" href="~/css/reservas.css" asp-append-version="true"/>
+        <link rel="stylesheet" href="~/css/pedidos.css" asp-append-version="true"/>
+        <link rel="stylesheet" href="~/css/cocina.css" asp-append-version="true"/>
+        <link rel="stylesheet" href="~/css/pagos.css" asp-append-version="true"/>
+        <link rel="stylesheet" href="~/css/reportes.css" asp-append-version="true"/>
+        <link rel="icon" type="image/svg+xml" href="~/images/brand/bistro.svg"/>
+        <link rel="stylesheet" href="~/css/royal.css" asp-append-version="true"/>
+        <link rel="stylesheet" href="~/css/atelier.css" asp-append-version="true"/>
+    </head>
+    <body class="app-body">
+        <aside class="sidebar">
+            <a class="brand" asp-controller="Home" asp-action="Index"><img class="bistro-mark" src="~/images/brand/bistro.svg" alt="" /><span>BISTRO</span></a>
+            <p class="eyebrow">GESTION INTERNA</p>
+            <nav>
+                <div class="nav-section">
+                    GENERAL
+                </div>
+                <a class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "is-current" : "")" asp-controller="Home" asp-action="Index">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3z M9 20v-7h6v7"/></svg>
+                    <span>Inicio</span>
+                </a>
+                @if (User.IsInRole("Administrador"))
+                {
+                    <a class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Administracion" ? "is-current" : "")" asp-controller="Home" asp-action="Administracion">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z M4 9h16 M9 9v11"/></svg>
+                        <span>Administraci&#243;n</span>
+                    </a>
+                    <div class="nav-section">
+                        EQUIPO
+                    </div>
+                    <a class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Usuarios" ? "is-current" : "")" asp-controller="Usuarios" asp-action="Index">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M17 4a4 4 0 0 1 0 7 M22 21v-2a4 4 0 0 0-3-4"/></svg>
+                        <span>Usuarios</span>
+                    </a>
+                    <a class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Roles" ? "is-current" : "")" asp-controller="Roles" asp-action="Index">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z M9 12l2 2 4-4"/></svg>
+                        <span>Roles</span>
+                    </a>
+                    <div class="nav-section">
+                        CARTA
+                    </div>
+                    <a class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Categorias" ? "is-current" : "")" asp-controller="Categorias" asp-action="Index">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>
+                        <span>Categor&#237;as</span>
+                    </a>
+                    <a class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Productos" ? "is-current" : "")" asp-controller="Productos" asp-action="Index">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a3 3 0 0 0 6 0V3 M7 3v19 M18 3c-4 3-4 8 0 10h2 M20 3v19"/></svg>
+                        <span>Men&#250;</span>
+                    </a>
+                }
+                @if (User.IsInRole("Administrador") || User.IsInRole("Mesero"))
+                {
+                    <div class="nav-section">
+                        SERVICIO
+                    </div>
+                    <a class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Mesas" ? "is-current" : "")" asp-controller="Mesas" asp-action="Index">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v5H3z M6 13v8 M18 13v8 M7 3h10"/></svg>
+                        <span>Mesas</span>
+                    </a>
+                    <a class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Clientes" ? "is-current" : "")" asp-controller="Clientes" asp-action="Index">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg>
+                        <span>Clientes</span>
+                    </a>
+                    <a class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Reservas" ? "is-current" : "")" asp-controller="Reservas" asp-action="Index">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v16H3z M7 2v6 M17 2v6 M3 10h18 M8 15h3 M14 15h3"/></svg>
+                        <span>Reservaciones</span>
+                    </a>
+                    <a class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Pedidos" ? "is-current" : "")" asp-controller="Pedidos" asp-action="Index">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v18H6z M9 2h6v4H9z M9 11h6 M9 15h6 M9 19h4"/></svg>
+                        <span>Pedidos</span>
+                    </a>
+                }
+                @if (User.IsInRole("Administrador") || User.IsInRole("Cocina"))
+                {
+                    <div class="nav-section">
+                        PRODUCCION
+                    </div>
+                    <a class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Cocina" ? "is-current" : "")" asp-controller="Cocina" asp-action="Index">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14a5 5 0 1 1 1-10 5 5 0 0 1 10 0 5 5 0 1 1 1 10v7H6z M6 17h12"/></svg>
+                        <span>Cocina</span>
+                    </a>
+                }
+                @if (User.IsInRole("Administrador") || User.IsInRole("Cajero"))
+                {
+                    <div class="nav-section">
+                        FINANZAS
+                    </div>
+                    <a class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Pagos" ? "is-current" : "")" asp-controller="Pagos" asp-action="Index">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z M3 10h18 M7 15h4"/></svg>
+                        <span>Caja</span>
+                    </a>
+                    <a class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Reportes" ? "is-current" : "")" asp-controller="Reportes" asp-action="Index">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18 M7 17v-5 M12 17V7 M17 17V4"/></svg>
+                        <span>Reportes</span>
+                    </a>
+                }
+            </nav>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <form asp-controller="Account" asp-action="Logout" method="post" asp-antiforgery="true">
+                    <button class="secondary" type="submit">Cerrar sesion</button>
+                </form>
+            }
+            <div class="bistro-footer">
+                <img src="~/images/brand/bistro.svg" alt="Bistro"/>
+                <span>BISTRO - v1.0.0</span>
+                <small>En caso de averia o fallo, por favor, rece.</small>
+            </div>
+        </aside>
+        <main class="workspace">
+            <header class="topbar">
+                <span class="topbar-location">BISTRO <span>/</span> @ViewData["Title"]</span>
+                <span class="topbar-user"><span class="user-emblem" aria-hidden="true"><img class="bistro-mark" src="~/images/brand/bistro.svg" alt="" /></span>@(User.Identity?.Name)</span>
+            </header>
+            @RenderBody()
+        </main>
+        @await RenderSectionAsync("Scripts", required: false)
+    </body>
+</html>

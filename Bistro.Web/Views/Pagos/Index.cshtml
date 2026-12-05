@@ -1,18 +1,88 @@
 @using Bistro.Web.Models.Entities
 @model IEnumerable<Pedido>
-@{ ViewData["Title"] = "Caja"; var historial = (IEnumerable<Pago>)ViewBag.Historial; }
+@{
+    ViewData["Title"] = "Caja";
+    var historial = (IEnumerable<Pago>)ViewBag.Historial;
+}
 <p class="eyebrow">BISTRO · CAJA</p>
 <h1>Pagos y comprobantes</h1>
 <p class="muted">Registra el cobro de pedidos entregados y consulta las ventas realizadas.</p>
 <p class="notice">@TempData["Aviso"]</p>
-<div class="dashboard-grid"><div class="metric"><span>Pendientes de cobro</span><strong>@Model.Count()</strong></div><div class="metric"><span>Importe pendiente</span><strong>₡@Model.Sum(p => p.DetallesPedidos.Sum(d => d.Cantidad * d.PrecioUnitario)).ToString("N2")</strong></div></div>
+<div class="dashboard-grid">
+    <div class="metric">
+        <span>Pendientes de cobro</span>
+        <strong>@Model.Count()</strong>
+    </div>
+    <div class="metric">
+        <span>Importe pendiente</span>
+        <strong>₡@Model.Sum(p => p.DetallesPedidos.Sum(d => d.Cantidad * d.PrecioUnitario)).ToString("N2")</strong>
+    </div>
+</div>
 <h2>Pedidos pendientes</h2>
-<div class="table-wrap"><table class="admin-table"><thead><tr><th>Pedido</th><th>Mesa</th><th>Total</th><th>Acción</th></tr></thead><tbody>
-@foreach(var p in Model){<tr><td>#@p.Id</td><td>@p.Mesa.Numero</td><td>₡@p.DetallesPedidos.Sum(d => d.Cantidad * d.PrecioUnitario).ToString("N2")</td><td><a class="action" asp-action="Cobrar" asp-route-id="@p.Id">Cobrar</a></td></tr>}
-@if(!Model.Any()){<tr><td colspan="4" class="muted">No hay pedidos entregados pendientes de cobro.</td></tr>}
-</tbody></table></div>
+<div class="table-wrap">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Pedido</th>
+                <th>Mesa</th>
+                <th>Total</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var p in Model)
+            {
+                <tr>
+                    <td>#@p.Id</td>
+                    <td>@p.Mesa.Numero</td>
+                    <td>₡@p.DetallesPedidos.Sum(d => d.Cantidad * d.PrecioUnitario).ToString("N2")</td>
+                    <td><a class="action" asp-action="Cobrar" asp-route-id="@p.Id">Cobrar</a></td>
+                </tr>
+            }
+            @if(!Model.Any())
+            {
+                <tr>
+                    <td colspan="4" class="muted">No hay pedidos entregados pendientes de cobro.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
 <h2>Historial de pagos</h2>
-<div class="table-wrap"><table class="admin-table"><thead><tr><th>Pago</th><th>Pedido</th><th>Mesa</th><th>Fecha</th><th>Método</th><th>Monto</th><th>Cajero</th><th></th></tr></thead><tbody>
-@foreach(var p in historial){<tr><td>#@p.Id</td><td>#@p.PedidoId</td><td>@p.Pedido.Mesa.Numero</td><td>@p.Fecha.AddHours(-6).ToString("dd/MM/yyyy HH:mm")</td><td>@(p.Metodo == "SINPE" ? "SINPE Móvil" : p.Metodo)</td><td>₡@p.Monto.ToString("N2")</td><td>@p.Usuario.Nombre</td><td><a asp-action="Comprobante" asp-route-id="@p.Id">Comprobante</a></td></tr>}
-@if(!historial.Any()){<tr><td colspan="8" class="muted">No hay pagos registrados.</td></tr>}
-</tbody></table></div>
+<div class="table-wrap">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Pago</th>
+                <th>Pedido</th>
+                <th>Mesa</th>
+                <th>Fecha</th>
+                <th>Método</th>
+                <th>Monto</th>
+                <th>Cajero</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var p in historial)
+            {
+                <tr>
+                    <td>#@p.Id</td>
+                    <td>#@p.PedidoId</td>
+                    <td>@p.Pedido.Mesa.Numero</td>
+                    <td>@p.Fecha.AddHours(-6).ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@(p.Metodo == "SINPE" ? "SINPE Móvil" : p.Metodo)</td>
+                    <td>₡@p.Monto.ToString("N2")</td>
+                    <td>@p.Usuario.Nombre</td>
+                    <td><a asp-action="Comprobante" asp-route-id="@p.Id">Comprobante</a></td>
+                </tr>
+            }
+            @if(!historial.Any())
+            {
+                <tr>
+                    <td colspan="8" class="muted">No hay pagos registrados.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

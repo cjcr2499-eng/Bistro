@@ -1,35 +1,65 @@
 @model IReadOnlyList<Bistro.Web.Models.ViewModels.MesaFila>
-@{ ViewData["Title"] = "Mesas"; }
+@{
+    ViewData["Title"] = "Mesas";
+}
 <p class="eyebrow">Bistro · Salón</p>
-<div class="admin-heading"><h1>Administración de mesas</h1>
-@if (User.IsInRole("Administrador")) { <a class="action" asp-action="Editar">+ Nueva mesa</a> }
+<div class="admin-heading">
+    <h1>Administración de mesas</h1>
+    @if (User.IsInRole("Administrador"))
+    {
+        <a class="action" asp-action="Editar">+ Nueva mesa</a>
+    }
 </div>
 <p class="muted">Consulta la capacidad y disponibilidad actual del salón.</p>
-@if (TempData["Aviso"] is string aviso) { <p class="notice" role="status">@aviso</p> }
+@if (TempData["Aviso"] is string aviso)
+{
+    <p class="notice" role="status">@aviso</p>
+}
 <div class="dashboard-grid">
-<div class="metric"><span>Total de mesas</span><strong>@ViewBag.Total</strong></div>
-<div class="metric"><span>Disponibles</span><strong>@ViewBag.Disponibles</strong></div>
-<div class="metric"><span>Ocupadas</span><strong>@ViewBag.Ocupadas</strong></div>
-<div class="metric"><span>Reservadas ahora</span><strong>@ViewBag.Reservadas</strong></div>
+    <div class="metric">
+        <span>Total de mesas</span>
+        <strong>@ViewBag.Total</strong>
+    </div>
+    <div class="metric">
+        <span>Disponibles</span>
+        <strong>@ViewBag.Disponibles</strong>
+    </div>
+    <div class="metric">
+        <span>Ocupadas</span>
+        <strong>@ViewBag.Ocupadas</strong>
+    </div>
+    <div class="metric">
+        <span>Reservadas ahora</span>
+        <strong>@ViewBag.Reservadas</strong>
+    </div>
 </div>
 <div class="mesa-filtros">
-@foreach (var filtro in new[] { "", "Disponible", "Ocupada", "Reservada", "Inactiva" })
-{
-    <a class="action @((string?)ViewBag.Estado == filtro || (filtro == "" && ViewBag.Estado == null) ? "" : "secondary")" asp-action="Index" asp-route-estado="@filtro">@(filtro == "" ? "Todas" : filtro)</a>
-}
-<a class="action secondary" asp-action="Index" asp-route-estado="@ViewBag.Estado">Actualizar</a>
+    @foreach (var filtro in new[] { "", "Disponible", "Ocupada", "Reservada", "Inactiva" })
+    {
+        <a class="action @((string?)ViewBag.Estado == filtro || (filtro == "" && ViewBag.Estado == null) ? "" : "secondary")" asp-action="Index" asp-route-estado="@filtro">@(filtro == "" ? "Todas" : filtro)</a>
+    }
+    <a class="action secondary" asp-action="Index" asp-route-estado="@ViewBag.Estado">Actualizar</a>
 </div>
 <div class="mesa-grid">
-@foreach (var m in Model)
-{
-    <article class="mesa-card mesa-@m.Estado.ToLowerInvariant()">
-        <div class="mesa-top"><span class="eyebrow">SALÓN</span><span class="mesa-estado">@m.Estado</span></div>
-        <svg class="mesa-icon" viewBox="0 0 100 80" aria-hidden="true"><rect x="23" y="23" width="54" height="34" rx="10"/><rect x="34" y="6" width="32" height="10" rx="4"/><rect x="34" y="64" width="32" height="10" rx="4"/><rect x="6" y="28" width="10" height="24" rx="4"/><rect x="84" y="28" width="10" height="24" rx="4"/></svg>
-        <h2>Mesa @m.Numero.ToString("00")</h2>
-        <p class="muted">@m.Capacidad comensales</p>
-        @if (User.IsInRole("Administrador")) { <a class="action secondary" asp-action="Editar" asp-route-id="@m.Id">Editar mesa</a> }
-    </article>
-}
+    @foreach (var m in Model)
+    {
+        <article class="mesa-card mesa-@m.Estado.ToLowerInvariant()">
+            <div class="mesa-top">
+                <span class="eyebrow">SALÓN</span>
+                <span class="mesa-estado">@m.Estado</span>
+            </div>
+            <svg class="mesa-icon" viewBox="0 0 100 80" aria-hidden="true"><rect x="23" y="23" width="54" height="34" rx="10"/><rect x="34" y="6" width="32" height="10" rx="4"/><rect x="34" y="64" width="32" height="10" rx="4"/><rect x="6" y="28" width="10" height="24" rx="4"/><rect x="84" y="28" width="10" height="24" rx="4"/></svg>
+            <h2>Mesa @m.Numero.ToString("00")</h2>
+            <p class="muted">@m.Capacidad comensales</p>
+            @if (User.IsInRole("Administrador"))
+            {
+                <a class="action secondary" asp-action="Editar" asp-route-id="@m.Id">Editar mesa</a>
+            }
+        </article>
+    }
 </div>
-@if (Model.Count == 0) { <p class="panel muted">No hay mesas para este filtro.</p> }
+@if (Model.Count == 0)
+{
+    <p class="panel muted">No hay mesas para este filtro.</p>
+}
 <p class="muted">Las reservas futuras se administrarán en el módulo de reservaciones; aquí se muestran las que corresponden al momento actual.</p>

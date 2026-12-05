@@ -76,31 +76,31 @@ a {
     background: radial-gradient(circle at 15% 20%, rgba(86, 112, 92, 0.22), transparent 30%), radial-gradient(circle at 85% 15%, rgba(197, 165, 114, 0.12), transparent 22%), radial-gradient(circle at 50% 85%, rgba(83, 107, 88, 0.18), transparent 26%), linear-gradient(135deg, #0d110e, #111612 45%, #0b0d0b);
 }
 
-    .login-body::before,
+.login-body::before,
     .login-body::after {
-        content: "";
-        position: absolute;
-        border-radius: 999px;
-        filter: blur(90px);
-        opacity: .7;
-        pointer-events: none;
-    }
+    content: "";
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(90px);
+    opacity: .7;
+    pointer-events: none;
+}
 
-    .login-body::before {
-        width: 360px;
-        height: 360px;
-        background: rgba(83, 107, 88, 0.26);
-        top: 8%;
-        left: 6%;
-    }
+.login-body::before {
+    width: 360px;
+    height: 360px;
+    background: rgba(83, 107, 88, 0.26);
+    top: 8%;
+    left: 6%;
+}
 
-    .login-body::after {
-        width: 420px;
-        height: 420px;
-        background: rgba(197, 165, 114, 0.10);
-        right: 5%;
-        bottom: 2%;
-    }
+.login-body::after {
+    width: 420px;
+    height: 420px;
+    background: rgba(197, 165, 114, 0.10);
+    right: 5%;
+    bottom: 2%;
+}
 
 .login-shell {
     position: relative;
@@ -151,22 +151,22 @@ input {
     transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
 }
 
-    input::placeholder {
-        color: rgba(241, 235, 221, 0.45);
-    }
+input::placeholder {
+    color: rgba(241, 235, 221, 0.45);
+}
 
-    input:focus {
-        border-color: var(--gold);
-        background: rgba(31, 36, 31, 0.95);
-        box-shadow: 0 0 0 4px rgba(197, 165, 114, 0.10);
-    }
+input:focus {
+    border-color: var(--gold);
+    background: rgba(31, 36, 31, 0.95);
+    box-shadow: 0 0 0 4px rgba(197, 165, 114, 0.10);
+}
 
-    input:focus-visible,
+input:focus-visible,
     button:focus-visible,
     a:focus-visible {
-        outline: 2px solid var(--gold);
-        outline-offset: 3px;
-    }
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
 
 button {
     font: inherit;
@@ -176,9 +176,9 @@ button {
     transition: transform .15s ease, opacity .15s ease, box-shadow .2s ease;
 }
 
-    button:hover {
-        transform: translateY(-1px);
-    }
+button:hover {
+    transform: translateY(-1px);
+}
 
 .primary {
     width: 100%;
@@ -227,10 +227,10 @@ button {
     transform: scale(1.04);
 }
 
-    .carousel-slide.active {
-        opacity: 1;
-        transform: scale(1);
-    }
+.carousel-slide.active {
+    opacity: 1;
+    transform: scale(1);
+}
 
 .carousel-overlay {
     position: absolute;
@@ -283,10 +283,10 @@ button {
     box-shadow: none;
 }
 
-    .indicator.active {
-        background: var(--gold);
-        border-color: var(--gold);
-    }
+.indicator.active {
+    background: var(--gold);
+    border-color: var(--gold);
+}
 
 .app-body {
     display: grid;
@@ -303,9 +303,9 @@ button {
     gap: 12px;
 }
 
-    .sidebar .brand {
-        font-size: 2rem;
-    }
+.sidebar .brand {
+    font-size: 2rem;
+}
 
 nav {
     display: grid;
@@ -314,14 +314,14 @@ nav {
     flex: 1;
 }
 
-    nav a {
-        align-self: start;
-        padding: 12px;
-        border-radius: 6px;
-        text-decoration: none;
-        color: var(--cream);
-        background: #242823;
-    }
+nav a {
+    align-self: start;
+    padding: 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--cream);
+    background: #242823;
+}
 
 .workspace {
     padding: clamp(20px, 4vw, 56px);
@@ -347,13 +347,11 @@ nav {
     .login-grid {
         grid-template-columns: 1fr;
     }
-
     .login-art {
         min-height: 340px;
         border-left: 0;
         border-top: 1px solid var(--border);
     }
-
     .carousel {
         min-height: 340px;
     }
@@ -363,33 +361,26 @@ nav {
     .login-body {
         padding: 16px;
     }
-
     .login-grid,
     .app-body {
         grid-template-columns: 1fr;
     }
-
     .login-form {
         padding: 24px;
     }
-
     .brand {
         font-size: 2.2rem;
     }
-
     .carousel-content {
         padding: 24px;
     }
-
     .ornament {
         font-size: 66px;
     }
-
     .sidebar {
         border-right: 0;
     }
-
-        .sidebar nav {
-            margin: 0;
-        }
+    .sidebar nav {
+        margin: 0;
+    }
 }
