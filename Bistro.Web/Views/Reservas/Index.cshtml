@@ -1,0 +1,15 @@
+@using Bistro.Web.Models.ViewModels
+@model IEnumerable<Bistro.Web.Models.Entities.Reserva>
+@{ViewData["Title"]="Reservaciones";}
+<p class="eyebrow">BISTRO · SALÓN</p><div class="admin-heading"><h1>Reservaciones</h1><a asp-action="Editar" class="action">+ Nueva reserva</a></div>
+<p class="muted">Agenda de mesas · hora de Costa Rica (UTC−6).</p><p class="notice">@TempData["Aviso"]</p>
+<form method="get" class="reserva-filtros"><div><label for="fecha">Fecha</label><input id="fecha" type="date" name="fecha" value="@ViewBag.Fecha"/></div><div><label for="estado">Estado</label><select id="estado" name="estado"><option value="">Todos</option>@foreach(var e in new[]{"Pendiente","Confirmada","Atendida","Cancelada"}){<option value="@e" selected="@(e==(string?)ViewBag.Estado)">@e</option>}</select></div><button class="action">Filtrar</button><a asp-action="Index">Limpiar</a></form>
+<div class="table-wrap"><table class="admin-table"><thead><tr><th>Cliente</th><th>Mesa</th><th>Inicio</th><th>Fin</th><th>Personas</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
+@foreach(var r in Model){<tr><td>@r.Cliente.Nombre</td><td>@r.Mesa.Numero</td><td>@HoraBistro.Local(r.Inicio).ToString("dd/MM/yyyy HH:mm")</td><td>@HoraBistro.Local(r.Fin).ToString("dd/MM/yyyy HH:mm")</td><td>@r.Personas</td><td><span class="status @(r.Estado=="Confirmada"?"on":"off")">@r.Estado</span></td><td><div class="reserva-acciones">
+@if(r.Estado=="Pendiente"||r.Estado=="Confirmada"){
+<a asp-action="Editar" asp-route-id="@r.Id">Editar</a>
+@if(r.Estado=="Confirmada" && r.Inicio<=DateTime.UtcNow && r.Fin>DateTime.UtcNow){<form method="post" asp-controller="Pedidos" asp-action="Abrir" asp-antiforgery="true"><input type="hidden" name="mesaId" value="@r.MesaId"/><input type="hidden" name="reservaId" value="@r.Id"/><button class="action">Atender</button></form>}
+@if(r.Estado=="Pendiente"&&r.Fin>DateTime.UtcNow){<form method="post" asp-action="Estado" asp-antiforgery="true"><input type="hidden" name="id" value="@r.Id"/><button class="action secondary" name="estado" value="Confirmada">Confirmar</button></form>}
+<form method="post" asp-action="Estado" asp-antiforgery="true"><input type="hidden" name="id" value="@r.Id"/><button class="action secondary" name="estado" value="Cancelada">Cancelar</button></form>
+}</div></td></tr>}
+</tbody></table></div>

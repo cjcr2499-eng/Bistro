@@ -1,0 +1,113 @@
+@model Bistro.Web.Models.ViewModels.LoginViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ingresar | Bistro</title>
+    <link rel="stylesheet" href="~/css/bistro.css" asp-append-version="true" />
+</head>
+<body class="login-body">
+    <main class="login-shell">
+        <section class="login-grid">
+            <section class="login-form">
+                <div class="brand">BISTRO</div>
+                <p class="eyebrow">ADMINISTRACIÓN DE RESTAURANTE</p>
+
+                <h1>Bienvenido de nuevo</h1>
+                <p class="muted">Ingresa tus credenciales para continuar.</p>
+
+                <form asp-controller="Account" asp-action="Login" method="post" asp-antiforgery="true" class="login-form-fields">
+                    <div asp-validation-summary="ModelOnly" class="validation"></div>
+
+                    <label asp-for="NombreUsuario"></label>
+                    <input asp-for="NombreUsuario" autocomplete="username" maxlength="50" required />
+                    <span asp-validation-for="NombreUsuario" class="validation"></span>
+
+                    <label asp-for="Password"></label>
+                    <input asp-for="Password" type="password" value="" autocomplete="current-password" maxlength="128" required />
+                    <span asp-validation-for="Password" class="validation"></span>
+
+                    <button class="primary" type="submit">Iniciar sesión</button>
+                </form>
+
+                <p class="muted foot">Bistro · Acceso interno</p>
+            </section>
+
+            <aside class="login-art">
+                <div class="carousel">
+                    <div class="carousel-slide active" style="background-image: url('/images/login/slide-1.jpg');"></div>
+                    <div class="carousel-slide" style="background-image: url('/images/login/slide-2.jpg');"></div>
+                    <div class="carousel-slide" style="background-image: url('/images/login/slide-3.jpg');"></div>
+
+                    <div class="carousel-overlay"></div>
+
+                    <div class="carousel-content">
+                        <div class="ornament-wrap">
+                            <div class="ornament">✧</div>
+                            <p class="eyebrow">EL ARTE DE SERVIR</p>
+                        </div>
+
+                        <h2>La excelencia<br />está en los detalles.</h2>
+                        <p>Una nueva forma de gestionar tu restaurante.</p>
+
+                        <div class="carousel-indicators">
+                            <button type="button" class="indicator active" data-slide="0" aria-label="Slide 1"></button>
+                            <button type="button" class="indicator" data-slide="1" aria-label="Slide 2"></button>
+                            <button type="button" class="indicator" data-slide="2" aria-label="Slide 3"></button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script>
+        (() => {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const indicators = document.querySelectorAll('.indicator');
+            let currentIndex = 0;
+            let timer;
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === index);
+                });
+
+                indicators.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === index);
+                });
+
+                currentIndex = index;
+            }
+
+            function nextSlide() {
+                const nextIndex = (currentIndex + 1) % slides.length;
+                showSlide(nextIndex);
+            }
+
+            function startCarousel() {
+                timer = setInterval(nextSlide, 4500);
+            }
+
+            function resetCarousel() {
+                clearInterval(timer);
+                startCarousel();
+            }
+
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    showSlide(index);
+                    resetCarousel();
+                });
+            });
+
+            showSlide(0);
+            startCarousel();
+        })();
+    </script>
+</body>
+</html>

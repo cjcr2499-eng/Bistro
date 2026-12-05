@@ -1,0 +1,48 @@
+@using Bistro.Web.Models.Entities
+@model IEnumerable<Pedido>
+@{ ViewData["Title"] = "Pedidos"; var mesas = (IEnumerable<Mesa>)ViewBag.Mesas; var ocupadas = (HashSet<int>)ViewBag.Ocupadas; var reservadas = (HashSet<int>)ViewBag.Reservadas; var proximas = (HashSet<int>)ViewBag.ReservasProximas; }
+<p class="eyebrow">BISTRO · SERVICIO</p><h1>Pedidos</h1><p class="muted">Selecciona una mesa disponible para iniciar el servicio.</p><p class="notice">@TempData["Aviso"]</p>
+<div class="pedido-mesas">
+@foreach(var m in mesas){<div class="pedido-card"><p class="eyebrow">SALÓN</p><h2>Mesa @m.Numero</h2><p>@m.Capacidad personas</p>
+@if(ocupadas.Contains(m.Id)){<span class="status off">Ocupada</span>}
+else if(reservadas.Contains(m.Id)){<a asp-controller="Reservas" asp-action="Index">Reservada · ver agenda</a>}
+else if(proximas.Contains(m.Id)){<a asp-controller="Reservas" asp-action="Index">Reserva próxima · ver agenda</a>}
+else{<form asp-action="Abrir" method="post" asp-antiforgery="true"><input type="hidden" name="mesaId" value="@m.Id"/><button class="action">Abrir pedido</button></form>}</div>}
+</div>
+<h2>Historial de pedidos</h2><div class="table-wrap"><table class="admin-table"><thead><tr><th>Pedido</th><th>Mesa</th><th>Fecha</th><th>Estado</th><th>Total</th><th></th></tr></thead><tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>#@p.Id</td>
+                    <td>@p.Mesa.Numero</td>
+                    <td>@p.Fecha.AddHours(-6).ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@p.Estado</td>
+                    <td>₡@p.DetallesPedidos.Sum(d => d.Cantidad * d.PrecioUnitario).ToString("N2")</td>
+                    <td>
+                        <a asp-action="Detalle" asp-route-id="@p.Id">
+                            Ver pedido
+                        </a>
+
+                        @if (p.Estado == "Listo")
+                        {
+                            <form asp-controller="Pedidos"
+                                  asp-action="Estado"
+                                  method="post"
+                                  asp-antiforgery="true">
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@p.Id" />
+
+                                <button type="submit"
+                                        class="action"
+                                        name="estado"
+                                        value="Entregado">
+                                    Marcar entregado
+                                </button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+</tbody></table></div>

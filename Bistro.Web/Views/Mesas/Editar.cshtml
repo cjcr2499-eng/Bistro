@@ -1,0 +1,11 @@
+@model Bistro.Web.Models.ViewModels.MesaForm
+@{ ViewData["Title"] = Model.Id == 0 ? "Nueva mesa" : "Editar mesa"; }
+<p class="eyebrow">Bistro · Salón</p><h1>@ViewData["Title"]</h1>
+<form class="admin-form panel" asp-action="Editar" method="post" asp-antiforgery="true">
+<input asp-for="Id" type="hidden"/><div asp-validation-summary="All" class="validation"></div>
+<label asp-for="Numero"></label><input asp-for="Numero" type="number" min="1" required/><span asp-validation-for="Numero" class="validation"></span>
+<label asp-for="Capacidad"></label><input asp-for="Capacidad" type="number" min="1" required/><span asp-validation-for="Capacidad" class="validation"></span>
+<label class="checkline"><input asp-for="Activa"/> Mesa activa</label><span asp-validation-for="Activa" class="validation"></span>
+<p class="muted">Desactivar conserva el historial de la mesa.</p>
+<div class="form-actions"><a class="action secondary" asp-action="Index">Cancelar</a><button class="action" type="submit">Guardar</button></div>
+</form>

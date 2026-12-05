@@ -1,0 +1,8 @@
+@model Bistro.Web.Models.ViewModels.CategoriaForm
+@{ViewData["Title"]=Model.Id==0?"Nueva categoría":"Editar categoría";}
+<p class="eyebrow">Bistro · Gastronomía</p><h1>@ViewData["Title"]</h1>
+<form class="admin-form panel" asp-action="Editar" method="post" asp-antiforgery="true">
+<input asp-for="Id" type="hidden"/><div asp-validation-summary="All" class="validation"></div>
+<label asp-for="Nombre"></label><input asp-for="Nombre" required maxlength="80"/>
+<label class="checkline"><input asp-for="Activo"/> Categoría activa</label>
+<div class="form-actions"><a class="action secondary" asp-action="Index">Cancelar</a><button type="submit" class="action">Guardar</button></div></form>

@@ -1,0 +1,6 @@
+@model Bistro.Web.Models.ViewModels.UsuarioForm
+@{ViewData["Title"]=Model.Id==0?"Nuevo usuario":"Editar usuario";var roles=(List<Bistro.Web.Models.Entities.Role>)ViewBag.Roles;}
+<p class="eyebrow">SEGURIDAD · EQUIPO</p><h1>@ViewData["Title"]</h1>
+<form method="post" asp-action="Editar" asp-antiforgery="true" class="panel admin-form"><input asp-for="Id" type="hidden"/><div asp-validation-summary="All" class="validation"></div><label asp-for="Nombre">Nombre completo</label><input asp-for="Nombre" required maxlength="100"/><label asp-for="NombreUsuario">Nombre de usuario</label><input asp-for="NombreUsuario" required maxlength="50"/>
+@if(Model.Id==0){<label asp-for="Password">Contraseña inicial</label><input asp-for="Password" type="password" value="" minlength="12" maxlength="128" autocomplete="new-password" required/><p class="muted">Mínimo 12 caracteres. Se almacena únicamente el hash con salt.</p>}
+<fieldset><legend>Roles asignados</legend>@foreach(var r in roles){<label class="checkline"><input type="checkbox" name="RolIds" value="@r.Id" checked="@(Model.RolIds.Contains(r.Id)?"checked":null)"/>@r.Nombre</label>}</fieldset><label class="checkline"><input asp-for="Activo"/>Cuenta activa</label><div class="form-actions"><a asp-action="Index">Cancelar</a><button type="submit" class="action">Guardar usuario</button></div></form>

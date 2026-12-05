@@ -1,0 +1,30 @@
+@model List<Bistro.Web.Models.Entities.Pedido>
+<div class="dashboard-grid">
+    <div class="metric"><span>En preparación</span><strong>@Model.Count(p => p.Estado == "Preparando")</strong></div>
+    <div class="metric"><span>Listos para servir</span><strong>@Model.Count(p => p.Estado == "Listo")</strong></div>
+</div>
+@if (Model.Count == 0)
+{
+    <div class="panel"><h2>No hay comandas pendientes</h2><p class="muted">Los nuevos pedidos aparecerán automáticamente.</p></div>
+}
+<div class="cocina-grid">
+@foreach (var pedido in Model)
+{
+    <article class="cocina-card">
+        <header><span class="eyebrow">MESA @pedido.Mesa.Numero</span><span class="status @(pedido.Estado == "Listo" ? "on" : "off")">@pedido.Estado</span></header>
+        <h2>Comanda #@pedido.Id</h2>
+        <p class="muted">Apertura: @pedido.Fecha.AddHours(-6).ToString("dd/MM/yyyy HH:mm")</p>
+        @foreach (var detalle in pedido.DetallesPedidos.OrderBy(d => d.Id))
+        {
+            <div class="cocina-linea"><strong>@detalle.Cantidad × @detalle.Producto.Nombre</strong>
+            @if (!string.IsNullOrWhiteSpace(detalle.Observaciones)) { <p class="cocina-nota">@detalle.Observaciones</p> }
+            </div>
+        }
+        @if (pedido.Estado == "Preparando")
+        {
+            <button class="action" type="submit" name="id" value="@pedido.Id">Marcar listo</button>
+        }
+        else { <p class="notice">Esperando entrega del mesero.</p> }
+    </article>
+}
+</div>

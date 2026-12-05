@@ -1,0 +1,16 @@
+@model IEnumerable<Bistro.Web.Models.Entities.Producto>
+@{ViewData["Title"]="Menú"; var fotos=(HashSet<int>)ViewBag.Fotos; string modo=ViewBag.Modo;}
+<p class="eyebrow">Bistro · Gastronomía</p><div class="admin-heading"><h1>Menú del restaurante</h1><a class="action" asp-action="Editar">+ Nuevo producto</a></div>
+<p class="notice">@TempData["Aviso"]</p>
+<form method="get" class="menu-filters"><input name="q" value="@ViewBag.Q" placeholder="Buscar producto" aria-label="Buscar producto"/><select name="categoriaId" asp-items="ViewBag.Categorias" aria-label="Categoría"><option value="">Todas las categorías</option></select><select name="modo" aria-label="Vista"><option value="catalogo" selected="@(modo=="catalogo")">Catálogo</option><option value="tabla" selected="@(modo=="tabla")">Tabla</option></select><button class="action" type="submit">Filtrar</button><a asp-action="Index">Limpiar</a></form>
+@if(!Model.Any()){<p class="panel muted">No hay productos para mostrar. Crea uno para comenzar.</p>}
+else if(modo=="tabla"){
+<div class="table-wrap"><table class="admin-table"><thead><tr><th>ID</th><th>Producto</th><th>Categoría</th><th>Precio</th><th>Estado</th><th></th></tr></thead><tbody>
+@foreach(var p in Model){<tr><td>@p.Id</td><td>@p.Nombre</td><td>@p.Categoria.Nombre</td><td>₡@p.Precio.ToString("N2",System.Globalization.CultureInfo.GetCultureInfo("es-CR"))</td><td>@(p.Activo?"Disponible":"Inactivo")</td><td><a asp-action="Editar" asp-route-id="@p.Id">Editar</a></td></tr>}
+</tbody></table></div>
+}else{
+<div class="menu-grid">
+@foreach(var p in Model){<article class="menu-card">
+@if(fotos.Contains(p.Id)){<img class="menu-photo" src="@Url.Content("~/images/menu/"+p.Id+".jpg")" alt="@p.Nombre" loading="lazy"/>}else{<div class="menu-placeholder" aria-label="Sin fotografía">✧<small>BISTRO</small></div>}
+<div class="menu-card-content"><p class="eyebrow">@p.Categoria.Nombre</p><h2>@p.Nombre</h2><p class="muted">@p.Descripcion</p><strong class="menu-price">₡@p.Precio.ToString("N2",System.Globalization.CultureInfo.GetCultureInfo("es-CR"))</strong><div class="admin-heading"><span class="status @(p.Activo?"on":"off")">@(p.Activo?"Disponible":"Inactivo")</span><a asp-action="Editar" asp-route-id="@p.Id">Editar</a></div></div></article>}
+</div>}

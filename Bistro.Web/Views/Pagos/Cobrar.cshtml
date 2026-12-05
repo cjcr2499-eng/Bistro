@@ -1,0 +1,19 @@
+@using Bistro.Web.Models.Entities
+@using System.Globalization
+@model Pedido
+@{ ViewData["Title"] = "Cobrar pedido"; var total = Model.DetallesPedidos.Sum(d => d.Cantidad * d.PrecioUnitario); }
+<p class="eyebrow">BISTRO · CAJA</p>
+<h1>Cobrar pedido #@Model.Id</h1>
+<p class="muted">Mesa @Model.Mesa.Numero</p><p class="notice">@TempData["Aviso"]</p>
+<div class="caja-grid"><section class="panel"><h2>Detalle de consumo</h2>
+@foreach(var d in Model.DetallesPedidos){<div class="caja-line"><span>@d.Cantidad × @d.Producto.Nombre</span><span>₡@((d.Cantidad*d.PrecioUnitario).ToString("N2"))</span></div>}
+<p class="caja-total">Total: ₡@total.ToString("N2")</p></section>
+<section class="panel"><h2>Forma de pago</h2>
+<form asp-action="Registrar" method="post" asp-antiforgery="true" id="caja-form" data-total="@total.ToString(CultureInfo.InvariantCulture)">
+<input type="hidden" name="id" value="@Model.Id" />
+<label for="metodo">Método</label><select name="metodo" id="metodo"><option value="Efectivo">Efectivo</option><option value="Tarjeta">Tarjeta</option><option value="SINPE">SINPE Móvil</option></select>
+<div id="efectivo-campos"><label for="recibido">Monto recibido (₡)</label><input type="number" name="recibido" id="recibido" min="@total.ToString(CultureInfo.InvariantCulture)" step="0.01" required/><p>Cambio: <strong id="cambio" aria-live="polite">—</strong></p></div>
+<p class="muted">Confirma que el dinero o la transferencia se haya recibido antes de registrar el pago.</p>
+<button class="action" type="submit">Confirmar cobro</button> <a asp-action="Index">Volver</a>
+</form></section></div>
+@section Scripts { <script src="~/js/pagos.js" asp-append-version="true"></script> }
