@@ -1,3 +1,17 @@
 @model Bistro.Web.Models.ViewModels.RolForm
-@{ViewData["Title"]=Model.Id==0?"Nuevo rol":"Editar rol";}
-<p class="eyebrow">SEGURIDAD · PERMISOS</p><h1>@ViewData["Title"]</h1><form asp-action="Editar" method="post" asp-antiforgery="true" class="panel admin-form"><input asp-for="Id" type="hidden"/><div asp-validation-summary="All" class="validation"></div><label asp-for="Nombre">Nombre del rol</label><input asp-for="Nombre" required maxlength="50"/><label class="checkline"><input asp-for="Activo"/>Rol activo</label><div class="form-actions"><a asp-action="Index">Cancelar</a><button class="action" type="submit">Guardar rol</button></div></form>
+@{
+    ViewData["Title"]=Model.Id==0?"Nuevo rol":"Editar rol";
+}
+<p class="eyebrow">SEGURIDAD · PERMISOS</p>
+<h1>@ViewData["Title"]</h1>
+<form asp-action="Editar" method="post" asp-antiforgery="true" class="panel admin-form">
+    <input asp-for="Id" type="hidden"/>
+    <div asp-validation-summary="All" class="validation"></div>
+    <label asp-for="Nombre">Nombre del rol</label>
+    <input asp-for="Nombre" required maxlength="50"/>
+    <label class="checkline"><input asp-for="Activo"/>Rol activo</label>
+    <div class="form-actions">
+        <a asp-action="Index">Cancelar</a>
+        <button class="action" type="submit">Guardar rol</button>
+    </div>
+</form>

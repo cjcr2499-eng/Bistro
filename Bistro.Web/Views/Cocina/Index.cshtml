@@ -1,7 +1,12 @@
 @model List<Bistro.Web.Models.Entities.Pedido>
-@{ ViewData["Title"] = "Cocina"; }
+@{
+    ViewData["Title"] = "Cocina";
+}
 <p class="eyebrow">BISTRO · PRODUCCIÓN</p>
-<div class="admin-heading"><h1>Comandas de cocina</h1><button type="button" class="action secondary" id="cocina-refresh">Actualizar</button></div>
+<div class="admin-heading">
+    <h1>Comandas de cocina</h1>
+    <button type="button" class="action secondary" id="cocina-refresh">Actualizar</button>
+</div>
 <p class="muted">Prepara los platos y marca las comandas listas para servir.</p>
 <p class="notice" role="status">@TempData["Aviso"]</p>
 <p id="cocina-status" class="muted" role="status">Actualización automática cada 8 segundos.</p>
@@ -10,6 +15,7 @@
         <partial name="_Pedidos" model="Model" />
     </section>
 </form>
-@section Scripts {
+@section Scripts
+{
     <script src="~/js/cocina.js" asp-append-version="true"></script>
 }

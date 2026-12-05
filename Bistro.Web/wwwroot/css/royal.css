@@ -1,0 +1,539 @@
+/* Bistro visual layer. No business logic. */
+
+.bistro-mark {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex: none;
+}
+
+.login-body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: clamp(16px,4vw,60px);
+    background: radial-gradient(ellipse at 10% 15%,#39443855,transparent 50%),radial-gradient(ellipse at 90% 90%,#77613d30,transparent 45%),#101410;
+}
+
+.login-grid {
+    border-radius: 12px;
+    min-height: 0;
+    border: 1px solid #8d7651;
+    box-shadow: 0 32px 90px #0009,0 0 0 5px #c5a5720b;
+}
+
+.login-form {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(25px,4vw,60px);
+}
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: clamp(2rem,4vw,3rem);
+}
+
+.login-brand .bistro-mark {
+    width: 44px;
+    height: 44px;
+}
+
+.login-form h1 {
+    font-size: clamp(2rem,3.3vw,3rem);
+}
+
+.login-form .foot {
+    border-top: 1px solid #c5a57230;
+    padding-top: 18px;
+    margin-bottom: 0;
+}
+
+.login-art .carousel {
+    min-height: 620px;
+    display: flex;
+    align-items: stretch;
+}
+
+.carousel-content {
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    padding: clamp(24px,4vw,55px);
+}
+
+.carousel-content:before {
+    content: "";
+    position: absolute;
+    inset: 20px;
+    border: 1px solid #e6d4b65c;
+    pointer-events: none;
+}
+
+.carousel-overlay {
+    background: linear-gradient(160deg,#0b100d65,#10150ec9);
+}
+
+.ornament .bistro-mark {
+    width: 76px;
+    height: 76px;
+    filter: drop-shadow(0 3px 12px #0008);
+}
+
+.carousel-content h2 {
+    font-size: clamp(2rem,3.7vw,3.6rem);
+    text-shadow: 0 3px 18px #0008;
+}
+
+.carousel-indicators {
+    position: relative;
+    z-index: 3;
+}
+
+.indicator {
+    width: 20px;
+    height: 5px;
+    border-radius: 2px;
+    border: 0;
+    background: #f1ebdd70;
+}
+
+.indicator.active {
+    background: #d9b77e;
+    width: 34px;
+}
+
+.app-body {
+    grid-template-columns: 236px minmax(0,1fr);
+    background: radial-gradient(ellipse at 100% 0,#29352a55,transparent 48%),#111510;
+    align-items: start;
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #756448 #182019;
+    background: linear-gradient(160deg,#222b22,#151a15 75%);
+    padding: 25px 18px;
+    border-right: 1px solid #66563b;
+    gap: 5px;
+    box-shadow: 8px 0 35px #0002;
+}
+
+.sidebar .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.65rem;
+    letter-spacing: .16em;
+    padding: 7px 3px;
+}
+
+.sidebar .brand .bistro-mark {
+    width: 32px;
+    height: 32px;
+}
+
+.sidebar>.eyebrow {
+    margin: 7px 0 8px;
+    padding: 0 7px 18px;
+    border-bottom: 1px solid #c5a57235;
+    font-size: .65rem;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 12px 0 18px;
+    flex: 1;
+}
+
+.sidebar nav a {
+    width: 100%;
+    background: transparent;
+    border: 1px solid transparent;
+    border-left: 2px solid transparent;
+    padding: 9px 12px;
+    color: #d3d5c8;
+    border-radius: 3px;
+    font-size: .91rem;
+    transition: background .18s,color .18s,border-color .18s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar nav a:before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border: 1px solid #a58b60;
+    transform: rotate(45deg);
+    flex: none;
+    opacity: .6;
+}
+
+.sidebar nav a:hover,.sidebar nav a.is-current {
+    background: #c5a57213;
+    color: #f1e5ca;
+    border-left-color: #c5a572;
+}
+
+.sidebar nav a.is-current:before {
+    background: #c5a572;
+    opacity: 1;
+}
+
+.sidebar form {
+    margin-top: auto;
+    border-top: 1px solid #c5a57230;
+    padding-top: 16px;
+}
+
+.sidebar .secondary {
+    font-size: .86rem;
+    border-radius: 4px;
+}
+
+.workspace {
+    padding: 26px clamp(22px,3.6vw,56px) 48px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 0 18px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid #c5a57240;
+    text-align: left;
+}
+
+.topbar-location {
+    font-size: .75rem;
+    letter-spacing: .12em;
+    color: #c5a572;
+    text-transform: uppercase;
+}
+
+.topbar-location span {
+    color: #888b7d;
+    margin: 0 8px;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: .85rem;
+    color: #e6d4b6;
+    overflow-wrap: anywhere;
+}
+
+.user-emblem {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #c5a57255;
+    border-radius: 50%;
+    background: #c5a5720c;
+}
+
+.user-emblem .bistro-mark {
+    width: 18px;
+    height: 18px;
+}
+
+.workspace h1 {
+    font-size: clamp(2rem,3.4vw,3.1rem);
+}
+
+.workspace h2 {
+    font-size: clamp(1.45rem,2.1vw,2.1rem);
+}
+
+.dashboard-intro {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 184px;
+    padding: 28px clamp(22px,3vw,42px);
+    border: 1px solid #7b694d;
+    background: linear-gradient(100deg,#28372b 0%,#20291f 58%,#171e17);
+    box-shadow: 0 16px 35px #0003;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.dashboard-intro:after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid #c5a57220;
+    pointer-events: none;
+}
+
+.dashboard-intro p {
+    margin: 8px 0;
+}
+
+.dashboard-intro h1 {
+    margin: 8px 0 12px;
+}
+
+.dashboard-seal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 100px;
+    color: #c5a572;
+    font: 14px Georgia,serif;
+    letter-spacing: .24em;
+}
+
+.dashboard-seal .bistro-mark {
+    height: 76px;
+    width: 76px;
+}
+
+.dashboard-grid {
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,175px),1fr));
+    gap: 15px;
+    margin: 24px 0;
+}
+
+.metric {
+    position: relative;
+    min-width: 0;
+    min-height: 126px;
+    padding: 22px 18px 18px;
+    background: linear-gradient(145deg,#272f25,#1b221b);
+    border: 1px solid #6c60473f;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px #0002;
+    gap: 14px;
+}
+
+.metric:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 18px;
+    width: 30px;
+    height: 2px;
+    background: #c5a572;
+}
+
+.metric strong {
+    font-size: clamp(1.5rem,2.2vw,2.1rem);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.metric span {
+    font-size: .82rem;
+}
+
+.panel,.table-wrap,.menu-card,.mesa-card,.pedido-card,.cocina-card,.reporte-panel,.reporte-kpis article {
+    background: linear-gradient(150deg,#252d24,#1b211b);
+    border: 1px solid #74634566;
+    border-radius: 7px;
+    box-shadow: 0 9px 22px #0002;
+}
+
+.dashboard-admin {
+    margin-top: 24px;
+    padding: 28px 32px;
+}
+
+.dashboard-admin .eyebrow {
+    margin-top: 0;
+}
+
+.dashboard-admin h2 {
+    margin-bottom: 20px;
+}
+
+.dashboard-admin .quick-links {
+    gap: 12px;
+}
+
+.workspace .action,.workspace .primary,.login-form .primary {
+    border-radius: 5px;
+    background: linear-gradient(135deg,#dfc291,#c5a572);
+    border: 1px solid #d8b57f;
+    color: #151912;
+    box-shadow: 0 3px 10px #0002;
+    transition: filter .15s,box-shadow .15s;
+}
+
+.workspace .action.secondary,.workspace .secondary,.sidebar .secondary {
+    background: transparent;
+    color: #e0c497;
+    border: 1px solid #8e7855;
+    box-shadow: none;
+}
+
+.workspace .action:hover,.workspace .primary:hover,.login-form .primary:hover {
+    filter: brightness(1.09);
+}
+
+.workspace input:not([type=checkbox]):not([type=radio]),.workspace select,.workspace textarea,.login-form input {
+    border-radius: 5px;
+    border-color: #8d765166;
+    background: #151b15;
+}
+
+.workspace input:focus,.workspace select:focus,.workspace textarea:focus {
+    border-color: #c5a572;
+}
+
+.admin-table th {
+    background: #151b16;
+    color: #d6b681;
+    border-bottom: 1px solid #8c7655;
+}
+
+.admin-table td {
+    border-bottom: 1px solid #c5a57221;
+}
+
+.admin-table tbody tr:hover {
+    background: #c5a57209;
+}
+
+.table-wrap {
+    padding: 8px;
+}
+
+.status,.mesa-estado {
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    font-size: .76rem;
+}
+
+.menu-card,.mesa-card,.pedido-card,.cocina-card {
+    transition: border-color .18s;
+}
+
+.menu-card:hover,.mesa-card:hover,.pedido-card:hover,.cocina-card:hover {
+    border-color: #a78b60;
+}
+
+.menu-photo {
+    filter: saturate(.9);
+}
+
+.cocina-card header {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #c5a57240;
+}
+
+.cocina-nota {
+    border-left: 2px solid #c5a572;
+}
+
+.reporte-pista>div {
+    background: linear-gradient(90deg,#617b60,#d5b781);
+}
+
+.caja-ticket .bistro-mark {
+    width: 44px;
+    height: 44px;
+    display: block;
+    margin: 0 auto 8px;
+}
+
+@media(max-width:920px) {
+    .login-art .carousel {
+        min-height: 360px;
+    }
+    .dashboard-seal {
+        min-width: 80px;
+    }
+    .dashboard-seal .bistro-mark {
+        width: 52px;
+        height: 52px;
+    }
+}
+
+@media(max-width:720px) {
+    .app-body {
+        grid-template-columns: minmax(0,1fr);
+    }
+    .sidebar {
+        position: relative;
+        height: auto;
+        overflow: visible;
+        padding: 18px;
+        border-right: 0;
+        border-bottom: 1px solid #66563b;
+    }
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(125px,1fr));
+        margin: 8px 0;
+    }
+    .sidebar form {
+        margin-top: 0;
+    }
+    .workspace {
+        padding: 20px 16px 36px;
+    }
+    .topbar {
+        margin-bottom: 20px;
+    }
+    .dashboard-intro {
+        padding: 22px;
+        min-height: 0;
+    }
+    .dashboard-seal {
+        display: none;
+    }
+    .dashboard-admin {
+        padding: 22px;
+    }
+    .carousel-content:before {
+        inset: 12px;
+    }
+    .login-art .carousel {
+        min-height: 330px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar nav a,
+    .menu-card,
+    .mesa-card,
+    .pedido-card,
+    .cocina-card {
+        transition: none;
+    }
+}
+
+@media print {
+    body.app-body:has(.caja-ticket) {
+        display: block;
+        background: white;
+        color: black;
+    }
+    .app-body:has(.caja-ticket) .workspace {
+        padding: 0;
+    }
+    .caja-ticket {
+        box-shadow: none;
+    }
+}

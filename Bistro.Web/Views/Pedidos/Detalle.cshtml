@@ -1,16 +1,86 @@
 @using Bistro.Web.Models.Entities
 @model Pedido
-@{ ViewData["Title"] = "Pedido " + Model.Id; var productos = (IEnumerable<Producto>)ViewBag.Productos; var editable = Model.Estado == "Abierto"; }
-<p class="eyebrow">BISTRO · SERVICIO</p><div class="admin-heading"><h1>Pedido #@Model.Id · Mesa @Model.Mesa.Numero</h1><a asp-action="Index">Volver a pedidos</a></div><p class="muted">@Model.Estado · @(Model.Cliente?.Nombre ?? "Cliente de paso")</p><p class="notice">@TempData["Aviso"]</p>
+@{
+    ViewData["Title"] = "Pedido " + Model.Id;
+    var productos = (IEnumerable<Producto>)ViewBag.Productos;
+    var editable = Model.Estado == "Abierto";
+}
+<p class="eyebrow">BISTRO · SERVICIO</p>
+<div class="admin-heading">
+    <h1>Pedido #@Model.Id · Mesa @Model.Mesa.Numero</h1>
+    <a asp-action="Index">Volver a pedidos</a>
+</div>
+<p class="muted">@Model.Estado · @(Model.Cliente?.Nombre ?? "Cliente de paso")</p>
+<p class="notice">@TempData["Aviso"]</p>
 <div class="pedido-work">
-@if(editable){<section><h2>Catálogo</h2><div class="pedido-catalogo">
-@foreach(var p in productos){<article class="pedido-card"><div class="pedido-foto"><img src="@Url.Content($"~/images/menu/{p.Id}.jpg")" alt="" onerror="this.hidden=true"/><span>BISTRO</span></div><p class="eyebrow">@p.Categoria.Nombre</p><h3>@p.Nombre</h3><p>₡@p.Precio.ToString("N2")</p><form asp-action="Agregar" method="post" asp-antiforgery="true"><input type="hidden" name="id" value="@Model.Id"/><input type="hidden" name="productoId" value="@p.Id"/><label>Cantidad<input name="cantidad" type="number" min="1" max="100" value="1" required/></label><label>Observaciones<input name="observaciones" maxlength="300" placeholder="Opcional"/></label><button class="action">Agregar</button></form></article>}
-</div></section>}
-<section class="pedido-card"><h2>Cuenta actual</h2>
-@foreach(var d in Model.DetallesPedidos){<div class="pedido-linea"><strong>@d.Producto.Nombre</strong><p>₡@d.PrecioUnitario.ToString("N2") × @d.Cantidad = ₡@((d.PrecioUnitario*d.Cantidad).ToString("N2"))</p>
-@if(editable){<form asp-action="Modificar" method="post" asp-antiforgery="true"><input type="hidden" name="id" value="@Model.Id"/><input type="hidden" name="detalleId" value="@d.Id"/><label>Cantidad (0 para quitar)<input type="number" name="cantidad" min="0" max="100" value="@d.Cantidad" required/></label><label>Observaciones<input name="observaciones" maxlength="300" value="@d.Observaciones"/></label><button class="action secondary">Actualizar</button></form>}else{<p>@d.Observaciones</p>}
-</div>}
-<h2>Total: ₡@Model.DetallesPedidos.Sum(d=>d.Cantidad*d.PrecioUnitario).ToString("N2")</h2>
-@if(editable){<form asp-action="Estado" method="post" asp-antiforgery="true"><input type="hidden" name="id" value="@Model.Id"/>@if(Model.DetallesPedidos.Count>0){<button class="action" name="estado" value="Preparando">Enviar a cocina</button>}<button class="action secondary" name="estado" value="Cancelado" onclick="return confirm('¿Cancelar el pedido?')">Cancelar pedido</button></form>}
-@if(Model.Estado=="Listo"){<form asp-action="Estado" method="post" asp-antiforgery="true"><input type="hidden" name="id" value="@Model.Id"/><button class="action" name="estado" value="Entregado">Marcar entregado</button></form>}
-</section></div>
+    @if(editable)
+    {
+        <section>
+            <h2>Catálogo</h2>
+            <div class="pedido-catalogo">
+                @foreach(var p in productos)
+                {
+                    <article class="pedido-card">
+                        <div class="pedido-foto">
+                            <img src="@Url.Content($"~/images/menu/{p.Id}.jpg")" alt="" onerror="this.hidden=true"/>
+                            <span>BISTRO</span>
+                        </div>
+                        <p class="eyebrow">@p.Categoria.Nombre</p>
+                        <h3>@p.Nombre</h3>
+                        <p>₡@p.Precio.ToString("N2")</p>
+                        <form asp-action="Agregar" method="post" asp-antiforgery="true">
+                            <input type="hidden" name="id" value="@Model.Id"/>
+                            <input type="hidden" name="productoId" value="@p.Id"/>
+                            <label>Cantidad<input name="cantidad" type="number" min="1" max="100" value="1" required/></label>
+                            <label>Observaciones<input name="observaciones" maxlength="300" placeholder="Opcional"/></label>
+                            <button class="action">Agregar</button>
+                        </form>
+                    </article>
+                }
+            </div>
+        </section>
+    }
+    <section class="pedido-card">
+        <h2>Cuenta actual</h2>
+        @foreach(var d in Model.DetallesPedidos)
+        {
+            <div class="pedido-linea">
+                <strong>@d.Producto.Nombre</strong>
+                <p>₡@d.PrecioUnitario.ToString("N2") × @d.Cantidad = ₡@((d.PrecioUnitario*d.Cantidad).ToString("N2"))</p>
+                @if(editable)
+                {
+                    <form asp-action="Modificar" method="post" asp-antiforgery="true">
+                        <input type="hidden" name="id" value="@Model.Id"/>
+                        <input type="hidden" name="detalleId" value="@d.Id"/>
+                        <label>Cantidad (0 para quitar)<input type="number" name="cantidad" min="0" max="100" value="@d.Cantidad" required/></label>
+                        <label>Observaciones<input name="observaciones" maxlength="300" value="@d.Observaciones"/></label>
+                        <button class="action secondary">Actualizar</button>
+                    </form>
+                }
+                else
+                {
+                    <p>@d.Observaciones</p>
+                }
+            </div>
+        }
+        <h2>Total: ₡@Model.DetallesPedidos.Sum(d=>d.Cantidad*d.PrecioUnitario).ToString("N2")</h2>
+        @if(editable)
+        {
+            <form asp-action="Estado" method="post" asp-antiforgery="true">
+                <input type="hidden" name="id" value="@Model.Id"/>
+                @if(Model.DetallesPedidos.Count>0)
+                {
+                    <button class="action" name="estado" value="Preparando">Enviar a cocina</button>
+                }
+                <button class="action secondary" name="estado" value="Cancelado" onclick="return confirm('¿Cancelar el pedido?')">Cancelar pedido</button>
+            </form>
+        }
+        @if(Model.Estado=="Listo")
+        {
+            <form asp-action="Estado" method="post" asp-antiforgery="true">
+                <input type="hidden" name="id" value="@Model.Id"/>
+                <button class="action" name="estado" value="Entregado">Marcar entregado</button>
+            </form>
+        }
+    </section>
+</div>

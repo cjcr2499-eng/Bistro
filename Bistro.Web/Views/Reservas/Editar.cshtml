@@ -1,11 +1,29 @@
 @model Bistro.Web.Models.ViewModels.ReservaForm
-@{ViewData["Title"]=Model.Id==0?"Nueva reservación":"Editar reservación";}
-<p class="eyebrow">BISTRO · SALÓN</p><h1>@ViewData["Title"]</h1><p class="muted">Selecciona el intervalo de atención en hora de Costa Rica.</p>
+@{
+    ViewData["Title"]=Model.Id==0?"Nueva reservación":"Editar reservación";
+}
+<p class="eyebrow">BISTRO · SALÓN</p>
+<h1>@ViewData["Title"]</h1>
+<p class="muted">Selecciona el intervalo de atención en hora de Costa Rica.</p>
 <form method="post" asp-action="Editar" asp-antiforgery="true" class="admin-form panel">
-<input asp-for="Id" type="hidden"/><div asp-validation-summary="All" class="validation"></div>
-<label asp-for="ClienteId"></label><select asp-for="ClienteId" asp-items="ViewBag.Clientes" required><option value="">Seleccionar cliente</option></select>
-<label asp-for="MesaId"></label><select asp-for="MesaId" asp-items="ViewBag.Mesas" required><option value="">Seleccionar mesa</option></select>
-<label asp-for="Inicio"></label><input asp-for="Inicio" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" required/>
-<label asp-for="Fin"></label><input asp-for="Fin" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" required/>
-<label asp-for="Personas"></label><input asp-for="Personas" min="1" max="100" required/>
-<div class="form-actions"><a asp-action="Index" class="action secondary">Volver</a><button class="action">Guardar reserva</button></div></form>
+    <input asp-for="Id" type="hidden"/>
+    <div asp-validation-summary="All" class="validation"></div>
+    <label asp-for="ClienteId"></label>
+    <select asp-for="ClienteId" asp-items="ViewBag.Clientes" required>
+        <option value="">Seleccionar cliente</option>
+    </select>
+    <label asp-for="MesaId"></label>
+    <select asp-for="MesaId" asp-items="ViewBag.Mesas" required>
+        <option value="">Seleccionar mesa</option>
+    </select>
+    <label asp-for="Inicio"></label>
+    <input asp-for="Inicio" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" required/>
+    <label asp-for="Fin"></label>
+    <input asp-for="Fin" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" required/>
+    <label asp-for="Personas"></label>
+    <input asp-for="Personas" min="1" max="100" required/>
+    <div class="form-actions">
+        <a asp-action="Index" class="action secondary">Volver</a>
+        <button class="action">Guardar reserva</button>
+    </div>
+</form>

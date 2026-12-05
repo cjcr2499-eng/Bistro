@@ -5,9 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Data;
 using System.Security.Claims;
-
 namespace Bistro.Web.Controllers;
-
 [Authorize(Roles = "Administrador,Mesero")]
 public class PedidosController(BistroDbContext db) : Controller
 {
@@ -46,11 +44,21 @@ public class PedidosController(BistroDbContext db) : Controller
         }
         else if (await reservas.AnyAsync()) return Aviso("Mesa reservada. Confirma y atiende la reserva desde Reservaciones.");
         else if (await db.Reservas.AnyAsync(r => r.MesaId == mesaId && (r.Estado == "Pendiente" || r.Estado == "Confirmada") && r.Inicio > ahora && r.Inicio < limite)) return Aviso("La mesa tiene una reserva en las próximas dos horas. Selecciona otra mesa.");
-        var pedido = new Pedido { MesaId = mesaId, UsuarioId = usuarioId, ClienteId = reserva?.ClienteId, Fecha = ahora, Estado = "Abierto" };
+        var pedido = new Pedido
+        {
+            MesaId = mesaId, UsuarioId = usuarioId, ClienteId = reserva?.ClienteId, Fecha = ahora, Estado = "Abierto"
+        };
         db.Pedidos.Add(pedido);
         if (reserva != null) reserva.Estado = "Atendida";
-        try { await db.SaveChangesAsync(); await tx.CommitAsync(); }
-        catch (DbUpdateException) { return Aviso("No fue posible abrir el pedido. Actualiza y revisa la disponibilidad."); }
+        try
+        {
+            await db.SaveChangesAsync();
+            await tx.CommitAsync();
+        }
+        catch (DbUpdateException)
+        {
+            return Aviso("No fue posible abrir el pedido. Actualiza y revisa la disponibilidad.");
+        }
         return RedirectToAction(nameof(Detalle), new { id = pedido.Id });
     }
     public async Task<IActionResult> Detalle(int id)
@@ -69,7 +77,8 @@ public class PedidosController(BistroDbContext db) : Controller
         var producto = await db.Productos.SingleOrDefaultAsync(p => p.Id == productoId && p.Activo && p.Categoria.Activo && p.Precio > 0);
         if (producto == null) return Aviso("Producto no disponible.", id);
         db.DetallesPedidos.Add(new DetallesPedido { PedidoId = id, ProductoId = producto.Id, Cantidad = cantidad, PrecioUnitario = producto.Precio, Observaciones = observaciones?.Trim() });
-        await db.SaveChangesAsync(); await tx.CommitAsync();
+        await db.SaveChangesAsync();
+        await tx.CommitAsync();
         return Aviso("Producto agregado.", id);
     }
     [HttpPost, ValidateAntiForgeryToken]
@@ -80,8 +89,13 @@ public class PedidosController(BistroDbContext db) : Controller
         var detalle = await db.DetallesPedidos.SingleOrDefaultAsync(d => d.Id == detalleId && d.PedidoId == id && d.Pedido.Estado == "Abierto");
         if (detalle == null) return Aviso("No se puede modificar este detalle.", id);
         if (cantidad == 0) db.DetallesPedidos.Remove(detalle);
-        else { detalle.Cantidad = cantidad; detalle.Observaciones = observaciones?.Trim(); }
-        await db.SaveChangesAsync(); await tx.CommitAsync();
+        else
+        {
+            detalle.Cantidad = cantidad;
+            detalle.Observaciones = observaciones?.Trim();
+        }
+        await db.SaveChangesAsync();
+        await tx.CommitAsync();
         return Aviso("Pedido actualizado.", id);
     }
     [HttpPost, ValidateAntiForgeryToken]
@@ -94,7 +108,8 @@ public class PedidosController(BistroDbContext db) : Controller
         else if (pedido.Estado == "Abierto" && estado == "Cancelado") pedido.Estado = estado;
         else if (pedido.Estado == "Listo" && estado == "Entregado") pedido.Estado = estado;
         else return Aviso("Cambio de estado no permitido.", id);
-        await db.SaveChangesAsync(); await tx.CommitAsync();
+        await db.SaveChangesAsync();
+        await tx.CommitAsync();
         return Aviso("Estado actualizado.", id);
     }
 }

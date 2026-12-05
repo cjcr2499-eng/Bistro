@@ -1,12 +1,29 @@
 @model Bistro.Web.Models.ViewModels.ProductoForm
-@{ViewData["Title"]=Model.Id==0?"Nuevo producto":"Editar producto";}
-<p class="eyebrow">Bistro · Gastronomía</p><h1>@ViewData["Title"]</h1>
+@{
+    ViewData["Title"]=Model.Id==0?"Nuevo producto":"Editar producto";
+}
+<p class="eyebrow">Bistro · Gastronomía</p>
+<h1>@ViewData["Title"]</h1>
 <form class="admin-form panel" asp-action="Editar" method="post" asp-antiforgery="true">
-<input asp-for="Id" type="hidden"/><div asp-validation-summary="All" class="validation"></div>
-<label asp-for="Nombre"></label><input asp-for="Nombre" required maxlength="100"/>
-<label asp-for="CategoriaId"></label><select asp-for="CategoriaId" asp-items="ViewBag.Categorias" required><option value="">Seleccionar</option></select>
-<label asp-for="Descripcion"></label><textarea asp-for="Descripcion" maxlength="300" rows="4"></textarea>
-<label asp-for="Precio"></label><input asp-for="Precio" type="number" min="0.01" max="9999999999.99" step="0.01" required/>
-<label class="checkline"><input asp-for="Activo"/> Producto disponible</label>
-@if(Model.Id!=0){<p class="muted">Fotografía local: wwwroot/images/menu/@(Model.Id).jpg</p>}
-<div class="form-actions"><a class="action secondary" asp-action="Index">Cancelar</a><button class="action" type="submit">Guardar</button></div></form>
+    <input asp-for="Id" type="hidden"/>
+    <div asp-validation-summary="All" class="validation"></div>
+    <label asp-for="Nombre"></label>
+    <input asp-for="Nombre" required maxlength="100"/>
+    <label asp-for="CategoriaId"></label>
+    <select asp-for="CategoriaId" asp-items="ViewBag.Categorias" required>
+        <option value="">Seleccionar</option>
+    </select>
+    <label asp-for="Descripcion"></label>
+    <textarea asp-for="Descripcion" maxlength="300" rows="4"></textarea>
+    <label asp-for="Precio"></label>
+    <input asp-for="Precio" type="number" min="0.01" max="9999999999.99" step="0.01" required/>
+    <label class="checkline"><input asp-for="Activo"/> Producto disponible</label>
+    @if(Model.Id!=0)
+    {
+        <p class="muted">Fotografía local: wwwroot/images/menu/@(Model.Id).jpg</p>
+    }
+    <div class="form-actions">
+        <a class="action secondary" asp-action="Index">Cancelar</a>
+        <button class="action" type="submit">Guardar</button>
+    </div>
+</form>

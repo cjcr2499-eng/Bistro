@@ -14,45 +14,94 @@
     <p class="eyebrow">BISTRO · ANÁLISIS</p>
     <h1>Reportes y estadísticas</h1>
     <p class="muted">Ventas cobradas por período · Hora de Costa Rica</p>
-    @if (TempData["Aviso"] is string aviso) { <p role="alert" class="validation">@aviso</p> }
+    @if (TempData["Aviso"] is string aviso)
+    {
+        <p role="alert" class="validation">@aviso</p>
+    }
     <form method="get" asp-action="Index" class="reporte-filtros">
-        <div><label for="desde">Desde</label><input id="desde" name="desde" type="date" value="@desde" required /></div>
-        <div><label for="hasta">Hasta</label><input id="hasta" name="hasta" type="date" value="@hasta" required /></div>
+        <div>
+            <label for="desde">Desde</label>
+            <input id="desde" name="desde" type="date" value="@desde" required />
+        </div>
+        <div>
+            <label for="hasta">Hasta</label>
+            <input id="hasta" name="hasta" type="date" value="@hasta" required />
+        </div>
         <button class="primary" type="submit">Consultar</button>
         <a class="reporte-exportar" asp-action="Exportar" asp-route-desde="@desde" asp-route-hasta="@hasta">Exportar ventas CSV</a>
     </form>
     <div class="reporte-kpis">
-        <article><span>Ingresos cobrados</span><strong>@Dinero(Model.Total)</strong></article>
-        <article><span>Pedidos cobrados</span><strong>@Model.Cantidad</strong></article>
-        <article><span>Ticket promedio</span><strong>@Dinero(Model.TicketPromedio)</strong></article>
+        <article>
+            <span>Ingresos cobrados</span>
+            <strong>@Dinero(Model.Total)</strong>
+        </article>
+        <article>
+            <span>Pedidos cobrados</span>
+            <strong>@Model.Cantidad</strong>
+        </article>
+        <article>
+            <span>Ticket promedio</span>
+            <strong>@Dinero(Model.TicketPromedio)</strong>
+        </article>
     </div>
-    @if (Model.Cantidad == 0) { <p class="panel">No hay pagos registrados durante este período.</p> }
+    @if (Model.Cantidad == 0)
+    {
+        <p class="panel">No hay pagos registrados durante este período.</p>
+    }
     <div class="reporte-columnas">
         <article class="reporte-panel">
             <h2>Ventas por día</h2>
             <div class="reporte-series">
                 @foreach (var d in Model.Dias)
                 {
-                    <div class="reporte-fila"><span>@d.Dia.ToString("dd/MM/yyyy")</span><div class="reporte-pista"><div style="width:@Ancho(d.Total,maxDia)"></div></div><strong>@Dinero(d.Total)</strong></div>
+                    <div class="reporte-fila">
+                        <span>@d.Dia.ToString("dd/MM/yyyy")</span>
+                        <div class="reporte-pista">
+                            <div style="width:@Ancho(d.Total,maxDia)"></div>
+                        </div>
+                        <strong>@Dinero(d.Total)</strong>
+                    </div>
                 }
             </div>
         </article>
         <article class="reporte-panel">
             <h2>Métodos de pago</h2>
-            @if (Model.Metodos.Count == 0) { <p class="muted">Sin pagos.</p> }
+            @if (Model.Metodos.Count == 0)
+            {
+                <p class="muted">Sin pagos.</p>
+            }
             @foreach (var m in Model.Metodos)
             {
-                <div class="reporte-metodo"><div><strong>@m.Metodo</strong><span>@m.Cantidad pagos · @Dinero(m.Total)</span></div><div class="reporte-pista"><div style="width:@Ancho(m.Total,Model.Total)"></div></div></div>
+                <div class="reporte-metodo">
+                    <div>
+                        <strong>@m.Metodo</strong>
+                        <span>@m.Cantidad pagos · @Dinero(m.Total)</span>
+                    </div>
+                    <div class="reporte-pista">
+                        <div style="width:@Ancho(m.Total,Model.Total)"></div>
+                    </div>
+                </div>
             }
         </article>
     </div>
     <article class="reporte-panel">
         <h2>Los 10 productos más vendidos</h2>
         <p class="muted">Ordenados por unidades vendidas en pedidos cobrados.</p>
-        @if (Model.Productos.Count == 0) { <p class="muted">Sin productos vendidos.</p> }
+        @if (Model.Productos.Count == 0)
+        {
+            <p class="muted">Sin productos vendidos.</p>
+        }
         @foreach (var p in Model.Productos)
         {
-            <div class="reporte-producto"><div><strong>@p.Nombre</strong><span>@p.Cantidad unidades · @Dinero(p.Total)</span></div><div class="reporte-pista"><div style="width:@Ancho(p.Cantidad,maxProducto)"></div></div></div>
+            <div class="reporte-producto">
+                <div>
+                    <strong>@p.Nombre</strong>
+                    <span>@p.Cantidad unidades · @Dinero(p.Total)</span>
+                </div>
+                <div class="reporte-pista">
+                    <div style="width:@Ancho(p.Cantidad,maxProducto)"></div>
+                </div>
+            </div>
         }
     </article>
 </section>

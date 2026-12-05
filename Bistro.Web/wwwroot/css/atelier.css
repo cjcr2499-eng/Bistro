@@ -1,0 +1,317 @@
+/* Bistro Atelier: visual layer for authenticated pages only. */
+
+.app-body {
+    --atelier-gold: #d1b27d;
+    --atelier-line: #b79a6438;
+    background: radial-gradient(ellipse at 85% 5%,#303a2a55,transparent 48%),#121611;
+    grid-template-columns: 248px minmax(0,1fr);
+}
+
+.app-body .sidebar {
+    background: linear-gradient(155deg,#222b21,#141a15 80%);
+    padding: 24px 17px 18px;
+    box-shadow: 8px 0 32px #0004;
+}
+
+.app-body .sidebar .brand {
+    justify-content: center;
+    padding: 12px 0 7px;
+    letter-spacing: .18em;
+}
+
+.app-body .sidebar>.eyebrow {
+    text-align: center;
+    padding-bottom: 22px;
+    margin-bottom: 0;
+}
+
+.app-body .sidebar nav {
+    gap: 2px;
+    margin-top: 8px;
+}
+
+.nav-section {
+    font-size: .61rem;
+    letter-spacing: .19em;
+    color: #a89b80;
+    padding: 13px 11px 5px;
+    font-weight: 600;
+}
+
+.app-body .sidebar nav a {
+    padding: 9px 10px;
+    gap: 12px;
+    border-radius: 4px;
+    font-size: .88rem;
+}
+
+.app-body .sidebar nav a:before {
+    display: none;
+}
+
+.nav-icon {
+    width: 19px;
+    height: 19px;
+    flex: none;
+    color: var(--atelier-gold,#c5a572);
+}
+
+.app-body .sidebar nav a.is-current {
+    background: linear-gradient(90deg,#b79a642b,#b79a6408);
+    border-left-color: #d1b27d;
+    color: #f5ebd5;
+}
+
+.app-body .workspace {
+    max-width: 1800px;
+    width: 100%;
+    margin-inline: auto;
+    padding-top: 28px;
+}
+
+.app-body .topbar {
+    padding-bottom: 17px;
+    margin-bottom: 25px;
+}
+
+.app-body .topbar-user {
+    border: 1px solid var(--atelier-line);
+    border-radius: 30px;
+    padding: 4px 13px 4px 4px;
+    background: #252c2250;
+}
+
+.app-body .dashboard-intro {
+    min-height: 240px;
+    background: linear-gradient(90deg,#111811f5 0%,#182219e8 43%,#171d1688 100%),url('../images/login/slide-1.jpg') center 55%/cover;
+    border-color: #9b8058;
+    border-radius: 9px;
+    padding: 36px clamp(22px,4vw,54px);
+    isolation: isolate;
+}
+
+.app-body .dashboard-intro:after {
+    inset: 11px;
+    border-color: #c5a57245;
+}
+
+.app-body .dashboard-intro h1 {
+    font-size: clamp(2.2rem,4vw,3.6rem);
+    text-shadow: 0 3px 15px #0008;
+}
+
+.app-body .dashboard-seal {
+    min-width: 108px;
+    position: relative;
+    border: 1px solid #c5a57260;
+    border-radius: 50%;
+    width: 108px;
+    height: 108px;
+    justify-content: center;
+    background: #11181166;
+    outline: 1px solid #c5a57225;
+    outline-offset: 5px;
+    letter-spacing: .15em;
+    font-size: 10px;
+}
+
+.app-body .dashboard-seal .bistro-mark {
+    width: 53px;
+    height: 53px;
+}
+
+.app-body .dashboard-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.app-body .metric {
+    min-height: 130px;
+    padding: 20px 22px;
+    background: linear-gradient(150deg,#293126,#1c231c);
+    border-color: var(--atelier-line);
+    border-radius: 7px;
+}
+
+.metric-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.metric-label .nav-icon {
+    width: 23px;
+    height: 23px;
+    opacity: .85;
+}
+
+.app-body .metric strong {
+    font-size: 2rem;
+    letter-spacing: -.02em;
+}
+
+.app-body .dashboard-admin {
+    position: relative;
+    padding: 28px 32px;
+    border-color: var(--atelier-line);
+    background: linear-gradient(115deg,#293327,#1a211a);
+    overflow: hidden;
+}
+
+.app-body .dashboard-admin:after {
+    content: "";
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    width: 100px;
+    height: 100px;
+    transform: translateY(-50%);
+    background: url('../images/brand/bistro.svg') center/contain no-repeat;
+    opacity: .09;
+    pointer-events: none;
+}
+
+.app-body .dashboard-admin h2 {
+    margin: 7px 0;
+}
+
+.app-body .dashboard-admin .quick-links {
+    margin-top: 22px;
+}
+
+.app-body .admin-heading {
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--atelier-line);
+}
+
+.app-body .table-wrap {
+    padding: 0;
+    overflow: auto;
+    border-color: var(--atelier-line);
+}
+
+.app-body .admin-table th {
+    padding: 15px 19px;
+    background: #1b231b;
+    letter-spacing: .12em;
+}
+
+.app-body .admin-table td {
+    padding: 15px 19px;
+}
+
+.app-body .admin-table tbody tr:nth-child(even) {
+    background: #c5a57205;
+}
+
+.app-body .admin-table tbody tr:hover {
+    background: #c5a57210;
+}
+
+.app-body .status,.app-body .mesa-estado {
+    border-radius: 20px;
+    padding-inline: 10px;
+}
+
+.app-body .workspace .action,.app-body .workspace .primary {
+    border-radius: 6px;
+    padding: 11px 18px;
+}
+
+.app-body .workspace .action.secondary {
+    background: transparent;
+}
+
+.app-body .menu-card,.app-body .mesa-card,.app-body .pedido-card,.app-body .cocina-card {
+    border-color: var(--atelier-line);
+    box-shadow: 0 7px 20px #0003;
+}
+
+.app-body .admin-form {
+    padding: clamp(16px,3vw,28px);
+    background: #222a20;
+    border: 1px solid var(--atelier-line);
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+@media(max-width:1100px) {
+    .app-body .dashboard-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:720px) {
+    .app-body {
+        grid-template-columns: minmax(0,1fr);
+    }
+    .app-body .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+    .nav-section {
+        grid-column: 1/-1;
+    }
+    .app-body .dashboard-intro {
+        min-height: 180px;
+        padding: 24px;
+    }
+    .app-body .metric {
+        padding: 16px;
+    }
+    .app-body .dashboard-admin {
+        padding: 22px;
+    }
+    .app-body .dashboard-admin:after {
+        display: none;
+    }
+}
+
+@media(max-width:380px) {
+    .app-body .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    .app-body .workspace {
+        max-width: none;
+        margin: 0;
+    }
+    .app-body .sidebar,.app-body .topbar {
+        display: none!important;
+    }
+}
+
+.bistro-footer {
+    margin-top: 24px;
+    padding: 20px 8px 10px;
+    border-top: 1px solid rgba(197, 165, 114, .18);
+    text-align: center;
+}
+
+.bistro-footer img {
+    display: block;
+    width: 23px;
+    height: 23px;
+    margin: 0 auto 10px;
+    opacity: .75;
+}
+
+.bistro-footer span {
+    display: block;
+    color: #c5a572;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.bistro-footer small {
+    display: block;
+    margin-top: 8px;
+    color: #929587;
+    font-size: 10px;
+    line-height: 1.5;
+    font-style: italic;
+}
