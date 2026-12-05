@@ -1,1 +1,45 @@
-.cocina-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px;align-items:start}.cocina-card{background:#242823;border:1px solid #655944;border-radius:14px;padding:24px;box-shadow:0 12px 24px #0003}.cocina-card header{display:flex;align-items:center;justify-content:space-between;gap:12px}.cocina-card h2{font-size:1.7rem;margin:18px 0 8px}.cocina-linea{padding:14px 0;border-top:1px solid #45483b;overflow-wrap:anywhere}.cocina-nota{color:#e6d4b6;background:#37342a;padding:10px;border-radius:6px;margin:8px 0 0}.cocina-card button{width:100%;margin-top:18px}
+.cocina-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(300px,100%),1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.cocina-card {
+    background: #242823;
+    border: 1px solid #655944;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 12px 24px #0003;
+}
+
+.cocina-card header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.cocina-card h2 {
+    font-size: 1.7rem;
+    margin: 18px 0 8px;
+}
+
+.cocina-linea {
+    padding: 14px 0;
+    border-top: 1px solid #45483b;
+    overflow-wrap: anywhere;
+}
+
+.cocina-nota {
+    color: #e6d4b6;
+    background: #37342a;
+    padding: 10px;
+    border-radius: 6px;
+    margin: 8px 0 0;
+}
+
+.cocina-card button {
+    width: 100%;
+    margin-top: 18px;
+}

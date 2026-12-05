@@ -1,10 +1,42 @@
 @using Bistro.Web.Models.Entities
 @model Pago
-@{ ViewData["Title"] = "Comprobante"; }
-<div class="caja-no-print"><p class="eyebrow">BISTRO · CAJA</p><h1>Pago registrado</h1><p class="notice">@(TempData["Cambio"] is string cambio ? "Cambio entregado al cliente: ₡" + cambio : "Comprobante de pago")</p><div class="quick-links"><button type="button" class="action" id="imprimir">Imprimir comprobante</button><a asp-action="Index">Volver a caja</a></div></div>
-<article class="caja-ticket"><header><div class="brand">BISTRO</div><p>COMPROBANTE INTERNO</p><p>No. @Model.Id · Pedido #@Model.PedidoId</p></header>
-<p>Mesa: @Model.Pedido.Mesa.Numero<br/>Fecha: @Model.Fecha.AddHours(-6).ToString("dd/MM/yyyy HH:mm")<br/>Atendido en caja por: @Model.Usuario.Nombre</p>
-<hr/>
-@foreach(var d in Model.Pedido.DetallesPedidos){<div class="caja-line"><span>@d.Cantidad × @d.Producto.Nombre</span><span>₡@((d.Cantidad*d.PrecioUnitario).ToString("N2"))</span></div>}
-<hr/><p class="caja-total">TOTAL ₡@Model.Monto.ToString("N2")</p><p>Método: @(Model.Metodo == "SINPE" ? "SINPE Móvil" : Model.Metodo)</p><p>Gracias por su visita.</p><small>Comprobante interno. No es factura electrónica.</small></article>
-@section Scripts { <script src="~/js/pagos.js" asp-append-version="true"></script> }
+@{
+    ViewData["Title"] = "Comprobante";
+}
+<div class="caja-no-print">
+    <p class="eyebrow">BISTRO · CAJA</p>
+    <h1>Pago registrado</h1>
+    <p class="notice">@(TempData["Cambio"] is string cambio ? "Cambio entregado al cliente: ₡" + cambio : "Comprobante de pago")</p>
+    <div class="quick-links">
+        <button type="button" class="action" id="imprimir">Imprimir comprobante</button>
+        <a asp-action="Index">Volver a caja</a>
+    </div>
+</div>
+<article class="caja-ticket">
+    <header>
+        <img class="bistro-mark" src="~/images/brand/bistro.svg" alt=""/>
+        <div class="brand">
+            BISTRO
+        </div>
+        <p>COMPROBANTE INTERNO</p>
+        <p>No. @Model.Id · Pedido #@Model.PedidoId</p>
+    </header>
+    <p>Mesa: @Model.Pedido.Mesa.Numero<br/>Fecha: @Model.Fecha.AddHours(-6).ToString("dd/MM/yyyy HH:mm")<br/>Atendido en caja por: @Model.Usuario.Nombre</p>
+    <hr/>
+    @foreach(var d in Model.Pedido.DetallesPedidos)
+    {
+        <div class="caja-line">
+            <span>@d.Cantidad × @d.Producto.Nombre</span>
+            <span>₡@((d.Cantidad*d.PrecioUnitario).ToString("N2"))</span>
+        </div>
+    }
+    <hr/>
+    <p class="caja-total">TOTAL ₡@Model.Monto.ToString("N2")</p>
+    <p>Método: @(Model.Metodo == "SINPE" ? "SINPE Móvil" : Model.Metodo)</p>
+    <p>Gracias por su visita.</p>
+    <small>Comprobante interno. No es factura electrónica.</small>
+</article>
+@section Scripts
+{
+    <script src="~/js/pagos.js" asp-append-version="true"></script>
+}

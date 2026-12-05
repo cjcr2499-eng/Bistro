@@ -1,9 +1,19 @@
 @model Bistro.Web.Models.ViewModels.ClienteForm
-@{ViewData["Title"]=Model.Id==0?"Nuevo cliente":"Editar cliente";}
-<p class="eyebrow">BISTRO · CLIENTES</p><h1>@ViewData["Title"]</h1>
+@{
+    ViewData["Title"]=Model.Id==0?"Nuevo cliente":"Editar cliente";
+}
+<p class="eyebrow">BISTRO · CLIENTES</p>
+<h1>@ViewData["Title"]</h1>
 <form method="post" asp-action="Editar" asp-antiforgery="true" class="admin-form panel">
-<input asp-for="Id" type="hidden"/><div asp-validation-summary="All" class="validation"></div>
-<label asp-for="Nombre"></label><input asp-for="Nombre" maxlength="100" required/>
-<label asp-for="Telefono"></label><input asp-for="Telefono" maxlength="25"/>
-<label class="checkline"><input asp-for="Activo"/> Cuenta activa</label>
-<div class="form-actions"><a asp-action="Index" class="action secondary">Volver</a><button class="action">Guardar</button></div></form>
+    <input asp-for="Id" type="hidden"/>
+    <div asp-validation-summary="All" class="validation"></div>
+    <label asp-for="Nombre"></label>
+    <input asp-for="Nombre" maxlength="100" required/>
+    <label asp-for="Telefono"></label>
+    <input asp-for="Telefono" maxlength="25"/>
+    <label class="checkline"><input asp-for="Activo"/> Cuenta activa</label>
+    <div class="form-actions">
+        <a asp-action="Index" class="action secondary">Volver</a>
+        <button class="action">Guardar</button>
+    </div>
+</form>

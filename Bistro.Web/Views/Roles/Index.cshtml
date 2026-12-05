@@ -1,5 +1,47 @@
 @model List<Bistro.Web.Models.Entities.Role>
-@{ViewData["Title"]="Roles";}
-<div class="admin-heading"><div><p class="eyebrow">SEGURIDAD · PERMISOS</p><h1>Roles</h1><p class="muted">Clasifica las responsabilidades del personal.</p></div><a class="action" asp-action="Editar">+ Nuevo rol</a></div>
-@if(TempData["Aviso"] is string aviso){<p class="notice">@aviso</p>}
-<div class="table-wrap"><table class="admin-table"><thead><tr><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>@foreach(var r in Model){<tr><td>@r.Nombre</td><td><span class="status @(r.Activo?"on":"off")">@(r.Activo?"Activo":"Inactivo")</span></td><td>@if(new[]{"Administrador","Mesero","Cocina","Cajero"}.Contains(r.Nombre)){<span class="muted">Rol del sistema</span>}else{<a asp-action="Editar" asp-route-id="@r.Id">Editar</a>}</td></tr>}</tbody></table></div><p class="muted">Los roles del sistema tienen permisos definidos en código. Los roles personalizados no conceden permisos administrativos automáticamente.</p>
+@{
+    ViewData["Title"]="Roles";
+}
+<div class="admin-heading">
+    <div>
+        <p class="eyebrow">SEGURIDAD · PERMISOS</p>
+        <h1>Roles</h1>
+        <p class="muted">Clasifica las responsabilidades del personal.</p>
+    </div>
+    <a class="action" asp-action="Editar">+ Nuevo rol</a>
+</div>
+@if(TempData["Aviso"] is string aviso)
+{
+    <p class="notice">@aviso</p>
+}
+<div class="table-wrap">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var r in Model)
+            {
+                <tr>
+                    <td>@r.Nombre</td>
+                    <td><span class="status @(r.Activo?"on":"off")">@(r.Activo?"Activo":"Inactivo")</span></td>
+                    <td>
+                        @if(new[]{"Administrador","Mesero","Cocina","Cajero"}.Contains(r.Nombre))
+                        {
+                            <span class="muted">Rol del sistema</span>
+                        }
+                        else
+                        {
+                            <a asp-action="Editar" asp-route-id="@r.Id">Editar</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<p class="muted">Los roles del sistema tienen permisos definidos en código. Los roles personalizados no conceden permisos administrativos automáticamente.</p>

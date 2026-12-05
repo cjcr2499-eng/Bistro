@@ -1,1 +1,32 @@
-.admin-form select,.reserva-filtros select{width:100%;padding:14px;background:#1c201b;color:#f1ebdd;border:1px solid #655944;border-radius:8px;font:inherit}.reserva-filtros{display:flex;flex-wrap:wrap;align-items:end;gap:14px}.reserva-acciones{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.reserva-acciones .action{padding:6px 10px;font-size:.85rem}.reserva-acciones input[type=hidden]{display:none}
+.admin-form select,.reserva-filtros select {
+    width: 100%;
+    padding: 14px;
+    background: #1c201b;
+    color: #f1ebdd;
+    border: 1px solid #655944;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.reserva-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 14px;
+}
+
+.reserva-acciones {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.reserva-acciones .action {
+    padding: 6px 10px;
+    font-size: .85rem;
+}
+
+.reserva-acciones input[type=hidden] {
+    display: none;
+}

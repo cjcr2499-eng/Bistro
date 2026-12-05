@@ -1,8 +1,31 @@
 @model IEnumerable<Bistro.Web.Models.Entities.Categoria>
-@{ ViewData["Title"]="Categorías"; }
+@{
+    ViewData["Title"]="Categorías";
+}
 <p class="eyebrow">Bistro · Gastronomía</p>
-<div class="admin-heading"><h1>Categorías</h1><a class="action" asp-action="Editar">+ Nueva categoría</a></div>
+<div class="admin-heading">
+    <h1>Categorías</h1>
+    <a class="action" asp-action="Editar">+ Nueva categoría</a>
+</div>
 <p class="notice">@TempData["Aviso"]</p>
-<div class="table-wrap"><table class="admin-table"><thead><tr><th>Nombre</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
-@foreach(var c in Model){<tr><td>@c.Nombre</td><td><span class="status @(c.Activo?"on":"off")">@(c.Activo?"Activa":"Inactiva")</span></td><td><a asp-action="Editar" asp-route-id="@c.Id">Editar</a></td></tr>}
-</tbody></table></div>
+<div class="table-wrap">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var c in Model)
+            {
+                <tr>
+                    <td>@c.Nombre</td>
+                    <td><span class="status @(c.Activo?"on":"off")">@(c.Activo?"Activa":"Inactiva")</span></td>
+                    <td><a asp-action="Editar" asp-route-id="@c.Id">Editar</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
